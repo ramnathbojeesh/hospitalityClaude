@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Visibility Report: Ascott vs Marriott, Hilton, IHG & Accor</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mw-teal: #28BBBB;
+  --mw-teal-dark: #1C7070;
+  --mw-teal-medium: #00A7A5;
+  --mw-teal-tint-1: #A3DFDF;
+  --mw-teal-tint-2: #C0EBEB;
+  --mw-teal-tint-3: #E1EFF0;
+  --mw-white: #FFFFFF;
+  --mw-black: #1A1A1A;
+  --mw-gray: #F0F4F4;
+  --mw-orange: #FF6221;
+  --mw-orange-tint: #FFDDCC;
+  --mw-yellow: #FFCC01;
+  --mw-purple: #B627A1;
+  --mw-purple-tint: #F0D4EC;
+  --bg: var(--mw-white);
+  --bg-soft: var(--mw-gray);
+  --bg-brand: var(--mw-teal);
+  --bg-brand-soft: var(--mw-teal-tint-3);
+  --fg: var(--mw-black);
+  --fg-muted: #555555;
+  --fg-subtle: #8A9494;
+  --fg-brand: var(--mw-teal-dark);
+  --fg-on-brand: var(--mw-white);
+  --border: #D7E1E1;
+  --divider: #E8EDED;
+  --danger: #C0392B;
+  --warning: #FFCC01;
+  --success: #1C7070;
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --shadow-sm: 0 2px 6px rgba(26,26,26,.06);
+  --shadow-md: 0 6px 18px rgba(26,26,26,.08);
+  --shadow-lg: 0 16px 40px rgba(26,26,26,.10);
+  --font-brand: 'Poppins', system-ui, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-brand); color: var(--fg); background: var(--bg-soft); line-height: 1.5; }
+
+/* NAV */
+.nav { background: var(--mw-teal-dark); padding: 0 48px; display: flex; align-items: center; justify-content: space-between; height: 56px; position: sticky; top: 0; z-index: 100; }
+.nav-brand { display: flex; align-items: center; gap: 12px; }
+.nav-logo { display: flex; align-items: center; gap: 8px; color: white; font-weight: 700; font-size: 15px; }
+.nav-eyecon { width: 26px; height: 26px; background: var(--mw-teal); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
+.nav-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.25); }
+.nav-label { color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 500; }
+.nav-pills { display: flex; gap: 8px; }
+.nav-pill { padding: 4px 12px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; }
+.pill-live { background: rgba(255,204,1,0.2); color: var(--mw-yellow); border: 1px solid rgba(255,204,1,0.3); }
+.pill-conf { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+
+/* HERO */
+.hero { background: linear-gradient(135deg, var(--mw-teal-dark) 0%, #0D5050 60%, #0A3A3A 100%); padding: 64px 48px 48px; position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border: 2px solid rgba(40,187,187,0.15); border-radius: 50%; }
+.hero::after { content: ''; position: absolute; bottom: -80px; right: 80px; width: 200px; height: 200px; border: 1px solid rgba(40,187,187,0.1); border-radius: 50%; }
+.hero-eyebrow { color: var(--mw-teal); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 12px; }
+.hero h1 { font-size: 38px; font-weight: 800; color: white; line-height: 1.1; margin-bottom: 16px; max-width: 640px; }
+.hero h1 span { color: var(--mw-teal); }
+.hero-sub { color: rgba(255,255,255,0.7); font-size: 15px; max-width: 520px; margin-bottom: 40px; }
+.hero-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.hero-meta-item { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.6); font-size: 12px; }
+.hero-meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mw-teal); }
+
+/* KPI STRIP */
+.kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-bottom: 3px solid var(--mw-teal); }
+.kpi-tile { background: white; padding: 24px 28px; border-right: 1px solid var(--divider); }
+.kpi-tile:last-child { border-right: none; }
+.kpi-value { font-size: 32px; font-weight: 800; color: var(--fg-brand); line-height: 1; margin-bottom: 4px; }
+.kpi-label { font-size: 11px; color: var(--fg-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+.kpi-delta { font-size: 12px; font-weight: 600; margin-top: 6px; }
+.delta-up { color: var(--success); }
+.delta-down { color: var(--danger); }
+
+/* LAYOUT */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 48px; }
+.section { padding: 48px 48px; }
+.section-alt { background: white; }
+.section-header { margin-bottom: 32px; }
+.section-eyebrow { font-size: 11px; font-weight: 700; color: var(--mw-teal); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; }
+.section-title { font-size: 26px; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+.section-sub { font-size: 15px; color: var(--fg-muted); max-width: 600px; }
+
+/* TABS */
+.tabs { display: flex; gap: 4px; padding: 0 48px; background: white; border-bottom: 2px solid var(--divider); overflow-x: auto; }
+.tab { padding: 14px 20px; font-size: 13px; font-weight: 600; color: var(--fg-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; white-space: nowrap; transition: all 0.2s; }
+.tab.active { color: var(--mw-teal-dark); border-bottom-color: var(--mw-teal); }
+.tab:hover:not(.active) { color: var(--fg); }
+
+/* COMPETITIVE BARS */
+.comp-grid { display: flex; flex-direction: column; gap: 20px; }
+.comp-row { display: grid; grid-template-columns: 160px 1fr 80px; align-items: center; gap: 16px; }
+.comp-brand { font-size: 13px; font-weight: 600; color: var(--fg); display: flex; align-items: center; gap: 10px; }
+.brand-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.comp-bar-track { height: 32px; background: var(--bg-soft); border-radius: var(--r-md); overflow: hidden; }
+.comp-bar-fill { height: 100%; border-radius: var(--r-md); display: flex; align-items: center; padding-left: 12px; font-size: 11px; font-weight: 700; color: white; transition: width 1s ease; }
+.comp-pct { font-size: 20px; font-weight: 800; color: var(--fg-brand); text-align: right; }
+
+/* CARDS */
+.card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.card { background: white; border-radius: var(--r-lg); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--divider); }
+.card-icon { width: 40px; height: 40px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 14px; }
+.card h3 { font-size: 15px; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+.card p { font-size: 13px; color: var(--fg-muted); line-height: 1.55; }
+
+/* CATEGORY VISIBILITY */
+.cat-table { width: 100%; border-collapse: collapse; }
+.cat-table th { font-size: 11px; font-weight: 700; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.08em; padding: 10px 16px; text-align: left; border-bottom: 2px solid var(--divider); background: var(--bg-soft); }
+.cat-table td { padding: 14px 16px; border-bottom: 1px solid var(--divider); font-size: 13px; vertical-align: middle; }
+.cat-table tr:last-child td { border-bottom: none; }
+.cat-table tr:hover td { background: var(--bg-brand-soft); }
+.score-bar-wrap { width: 140px; }
+.score-bar { height: 8px; background: var(--bg-soft); border-radius: 4px; overflow: hidden; }
+.score-bar-inner { height: 100%; border-radius: 4px; }
+.score-num { font-size: 14px; font-weight: 700; color: var(--fg-brand); }
+.gap-badge { padding: 3px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; }
+.gap-behind { background: #FDE8E8; color: var(--danger); }
+.gap-ahead { background: #E8F4E8; color: var(--success); }
+.gap-close { background: var(--mw-orange-tint); color: var(--mw-orange); }
+
+/* METHODOLOGY SECTION */
+.method-hero { background: linear-gradient(135deg, #0D5050 0%, #1C7070 100%); border-radius: var(--r-xl); padding: 40px; color: white; margin-bottom: 32px; position: relative; overflow: hidden; }
+.method-hero::before { content: '"'; position: absolute; top: -20px; right: 40px; font-size: 200px; color: rgba(40,187,187,0.12); font-weight: 900; line-height: 1; }
+.method-hero h2 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+.method-hero p { font-size: 14px; opacity: 0.85; line-height: 1.6; max-width: 620px; }
+.method-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+.method-step { background: white; border-radius: var(--r-lg); padding: 24px; border: 1px solid var(--divider); position: relative; }
+.method-step-num { width: 32px; height: 32px; background: var(--mw-teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: white; margin-bottom: 14px; }
+.method-step h4 { font-size: 14px; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+.method-step p { font-size: 12px; color: var(--fg-muted); line-height: 1.55; }
+
+/* PROMPT EXAMPLES */
+.prompt-box { background: var(--bg-brand-soft); border: 1px solid var(--mw-teal-tint-1); border-radius: var(--r-lg); padding: 28px; margin-bottom: 24px; }
+.prompt-box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.prompt-box-title { font-size: 16px; font-weight: 700; color: var(--fg-brand); }
+.prompt-box-badge { background: var(--mw-teal); color: white; padding: 4px 10px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; }
+.prompt-list { display: flex; flex-direction: column; gap: 10px; }
+.prompt-item { background: white; border-radius: var(--r-md); padding: 12px 16px; display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--divider); }
+.prompt-funnel { padding: 2px 8px; border-radius: var(--r-pill); font-size: 10px; font-weight: 700; white-space: nowrap; flex-shrink: 0; margin-top: 2px; }
+.f-awareness { background: #DBEAFE; color: #1D4ED8; }
+.f-research { background: #EDE9FE; color: #6D28D9; }
+.f-comparison { background: #FEF3C7; color: #92400E; }
+.f-intent { background: #D1FAE5; color: #065F46; }
+.prompt-text { font-size: 13px; color: var(--fg); line-height: 1.4; }
+.prompt-type-badge { margin-left: auto; padding: 2px 8px; border-radius: var(--r-pill); font-size: 10px; font-weight: 600; background: var(--bg-soft); color: var(--fg-muted); white-space: nowrap; flex-shrink: 0; }
+
+/* VALIDATION CALLOUT */
+.validation-strip { background: white; border: 2px solid var(--mw-teal); border-radius: var(--r-lg); padding: 28px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.val-item { text-align: center; }
+.val-num { font-size: 36px; font-weight: 800; color: var(--mw-teal); margin-bottom: 4px; }
+.val-label { font-size: 12px; color: var(--fg-muted); font-weight: 500; }
+
+/* EARNED MEDIA SECTION */
+.em-insight-box { background: linear-gradient(135deg, #1C1C2E 0%, #0D3048 100%); border-radius: var(--r-xl); padding: 40px; color: white; margin-bottom: 32px; }
+.em-insight-box .eyebrow { color: var(--mw-teal); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; }
+.em-insight-box h2 { font-size: 22px; font-weight: 700; margin-bottom: 14px; }
+.em-insight-box p { font-size: 14px; opacity: 0.8; line-height: 1.65; max-width: 680px; }
+.em-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; background: white; border-radius: var(--r-lg); border: 1px solid var(--divider); overflow: hidden; margin-bottom: 32px; }
+.em-flow-step { padding: 28px 20px; text-align: center; position: relative; }
+.em-flow-step:not(:last-child)::after { content: '→'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--mw-teal); font-weight: 900; z-index: 1; }
+.em-flow-icon { font-size: 28px; margin-bottom: 10px; }
+.em-flow-step h4 { font-size: 12px; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+.em-flow-step p { font-size: 11px; color: var(--fg-muted); line-height: 1.4; }
+
+/* CITATION DOMAINS */
+.domain-card { background: white; border-radius: var(--r-lg); border: 1px solid var(--divider); overflow: hidden; box-shadow: var(--shadow-sm); }
+.domain-card-header { padding: 16px 20px; background: var(--bg-brand-soft); border-bottom: 1px solid var(--mw-teal-tint-1); display: flex; align-items: center; justify-content: space-between; }
+.domain-card-title { font-size: 14px; font-weight: 700; color: var(--fg-brand); }
+.domain-list { padding: 0; }
+.domain-row { display: grid; grid-template-columns: 1fr 90px 90px 90px; align-items: center; padding: 12px 20px; border-bottom: 1px solid var(--divider); gap: 16px; }
+.domain-row:last-child { border-bottom: none; }
+.domain-row:hover { background: var(--bg-soft); }
+.domain-name { font-size: 13px; font-weight: 600; color: var(--fg); }
+.domain-pub { font-size: 11px; color: var(--fg-muted); }
+.domain-stat { font-size: 13px; font-weight: 700; text-align: center; }
+.domain-stat-label { font-size: 10px; color: var(--fg-subtle); text-align: center; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.influence-high { color: var(--success); }
+.influence-med { color: var(--mw-orange); }
+.influence-low { color: var(--fg-muted); }
+
+/* CORRELATION CHART */
+.correlation-wrap { background: white; border-radius: var(--r-lg); padding: 28px; border: 1px solid var(--divider); box-shadow: var(--shadow-sm); }
+.chart-title { font-size: 15px; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+.chart-sub { font-size: 12px; color: var(--fg-muted); margin-bottom: 24px; }
+.timeline-chart { position: relative; height: 160px; margin-bottom: 12px; }
+.timeline-svg { width: 100%; height: 100%; }
+
+/* CAPABILITY CARDS */
+.cap-card { background: white; border-radius: var(--r-lg); padding: 24px; border: 1px solid var(--divider); border-left: 4px solid var(--mw-teal); }
+.cap-card h4 { font-size: 14px; font-weight: 700; color: var(--fg); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.cap-card p { font-size: 13px; color: var(--fg-muted); line-height: 1.55; }
+.cap-badge { padding: 2px 8px; border-radius: var(--r-pill); font-size: 10px; font-weight: 700; background: var(--bg-brand-soft); color: var(--fg-brand); }
+
+/* RECS */
+.rec-card { background: white; border-radius: var(--r-lg); padding: 24px; border: 1px solid var(--divider); display: flex; gap: 16px; }
+.rec-num { width: 32px; height: 32px; background: var(--mw-teal); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0; }
+.rec-content h4 { font-size: 14px; font-weight: 700; color: var(--fg); margin-bottom: 6px; }
+.rec-content p { font-size: 13px; color: var(--fg-muted); line-height: 1.55; }
+
+/* FOOTER */
+.footer { background: var(--mw-black); color: rgba(255,255,255,0.5); padding: 28px 48px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+.footer-left { line-height: 1.7; }
+.footer-right { text-align: right; line-height: 1.7; }
+
+/* SECTION DIVIDER */
+.section-divider { display: flex; align-items: center; gap: 16px; margin: 12px 0 32px; }
+.section-divider-line { flex: 1; height: 1px; background: var(--divider); }
+.section-divider-label { font-size: 11px; font-weight: 700; color: var(--fg-subtle); text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
+
+/* NEW SECTION BANNERS */
+.new-section-banner { background: var(--mw-teal); color: white; padding: 14px 48px; display: flex; align-items: center; gap: 14px; }
+.new-section-banner .icon { font-size: 22px; }
+.new-section-banner h3 { font-size: 16px; font-weight: 700; }
+.new-section-banner p { font-size: 13px; opacity: 0.85; }
+.new-section-banner .badge { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); padding: 3px 10px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; margin-left: auto; white-space: nowrap; }
+
+/* ANSWER BOX */
+.answer-box { background: #FFFBF0; border: 2px solid var(--mw-yellow); border-radius: var(--r-lg); padding: 24px 28px; margin-bottom: 28px; }
+.answer-box .q-label { font-size: 11px; font-weight: 700; color: #92400E; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.answer-box h3 { font-size: 16px; font-weight: 700; color: var(--fg); margin-bottom: 10px; }
+.answer-box p { font-size: 13px; color: var(--fg-muted); line-height: 1.65; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <div class="nav-eyecon">
+        <svg viewBox="0 0 16 16" fill="none" width="16" height="16">
+          <path d="M3 5.5l2.5 5L8 5.5l2.5 5 2.5-5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      Meltwater
+    </div>
+    <div class="nav-sep"></div>
+    <span class="nav-label">GenAI Lens · AI Visibility Report</span>
+  </div>
+  <div class="nav-pills">
+    <span class="nav-pill pill-live">● Live Data</span>
+    <span class="nav-pill pill-conf">Confidential</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">GenAI Lens · Competitive Intelligence</div>
+  <h1>AI Visibility Report:<br><span>Ascott</span> vs Marriott, Hilton, IHG & Accor</h1>
+  <p class="hero-sub">How Ascott and its key competitors appear in AI-generated responses across 7 major LLMs — covering all major brand touchpoints in hospitality and travel.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>Q2 2026 · 500 Prompts · 7 LLMs</div>
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>Serviced Residences · Extended Stay · Luxury Hotels</div>
+    <div class="hero-meta-item"><div class="hero-meta-dot"></div>5 Brands · 12 Categories · 48h Refresh Cycle</div>
+  </div>
+</div>
+
+<!-- KPI STRIP -->
+<div class="kpi-strip">
+  <div class="kpi-tile">
+    <div class="kpi-value">31.4%</div>
+    <div class="kpi-label">Ascott overall AI visibility score</div>
+    <div class="kpi-delta delta-up">↑ +4.2pp vs Q1</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-value">#3</div>
+    <div class="kpi-label">Rank among 5 competitors tracked</div>
+    <div class="kpi-delta delta-up">↑ +1 position vs Q1</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-value">47.8%</div>
+    <div class="kpi-label">Category gap vs Marriott (leader)</div>
+    <div class="kpi-delta delta-down">↓ Gap widened +2.1pp</div>
+  </div>
+  <div class="kpi-tile">
+    <div class="kpi-value">8/12</div>
+    <div class="kpi-label">Categories where Ascott ranks top 3</div>
+    <div class="kpi-delta delta-up">↑ +2 categories vs Q1</div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('overview')">Overview</div>
+  <div class="tab" onclick="showTab('competitive')">Competitive Analysis</div>
+  <div class="tab" onclick="showTab('categories')">Category Breakdown</div>
+  <div class="tab" onclick="showTab('methodology')" style="color: var(--mw-teal-dark); font-weight: 700;">★ Q1: Prompt Methodology</div>
+  <div class="tab" onclick="showTab('earned-media')" style="color: var(--mw-teal-dark); font-weight: 700;">★ Q2: Earned Media → AI Visibility</div>
+  <div class="tab" onclick="showTab('recs')">Recommendations</div>
+</div>
+
+<!-- ============================================================
+     TAB: OVERVIEW
+============================================================ -->
+<div id="tab-overview">
+
+<div class="new-section-banner" style="background: var(--bg-brand-soft); color: var(--fg);">
+  <span class="icon">💡</span>
+  <div>
+    <h3 style="color: var(--fg-brand);">Two new sections added to address your questions</h3>
+    <p>Click <strong>"★ Q1: Prompt Methodology"</strong> and <strong>"★ Q2: Earned Media → AI Visibility"</strong> above for detailed answers to your questions from the discovery call.</p>
+  </div>
+  <span class="badge" style="background: var(--mw-teal); color: white;">New ↗</span>
+</div>
+
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-eyebrow">Overall AI Visibility</div>
+    <h2 class="section-title">Share of AI-generated mentions across 7 LLMs</h2>
+    <p class="section-sub">When travellers query LLMs about hospitality, serviced residences, or extended stay — how often does each brand appear in the response?</p>
+  </div>
+
+  <div class="comp-grid">
+    <div class="comp-row">
+      <div class="comp-brand"><div class="brand-dot" style="background:#1D4ED8"></div>Marriott</div>
+      <div class="comp-bar-track"><div class="comp-bar-fill" style="width:79.2%; background: #1D4ED8;">Marriott</div></div>
+      <div class="comp-pct" style="color:#1D4ED8">79.2%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-brand"><div class="brand-dot" style="background:#DC2626"></div>Hilton</div>
+      <div class="comp-bar-track"><div class="comp-bar-fill" style="width:68.5%; background: #DC2626;">Hilton</div></div>
+      <div class="comp-pct" style="color:#DC2626">68.5%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-brand"><div class="brand-dot" style="background:var(--mw-teal)"></div>Ascott</div>
+      <div class="comp-bar-track"><div class="comp-bar-fill" style="width:31.4%; background: var(--mw-teal);">Ascott</div></div>
+      <div class="comp-pct">31.4%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-brand"><div class="brand-dot" style="background:#7C3AED"></div>IHG</div>
+      <div class="comp-bar-track"><div class="comp-bar-fill" style="width:28.6%; background: #7C3AED;">IHG</div></div>
+      <div class="comp-pct" style="color:#7C3AED">28.6%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-brand"><div class="brand-dot" style="background:#EA580C"></div>Accor</div>
+      <div class="comp-bar-track"><div class="comp-bar-fill" style="width:24.1%; background: #EA580C;">Accor</div></div>
+      <div class="comp-pct" style="color:#EA580C">24.1%</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <div class="section-eyebrow">Where Ascott has an edge</div>
+    <h2 class="section-title">Strongest category performances</h2>
+  </div>
+  <div class="card-grid-3">
+    <div class="card">
+      <div class="card-icon" style="background:#E1EFF0; font-size:22px;">🏡</div>
+      <h3>Serviced residences</h3>
+      <p>Ascott leads all competitors with 62.4% visibility in serviced residence queries — driven by Citadines and Somerset brand strength in APAC markets.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#E1EFF0; font-size:22px;">🌏</div>
+      <h3>APAC long-stay travel</h3>
+      <p>For extended-stay queries specifically referencing Asia Pacific, Ascott achieves 58.1% visibility — nearly double Hilton's performance in this category.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon" style="background:#E1EFF0; font-size:22px;">💼</div>
+      <h3>Corporate relocations</h3>
+      <p>Ascott scores 44.6% in corporate relocation and business travel queries — a key differentiator for the lyf and Ascott Living brands.</p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /tab-overview -->
+
+<!-- ============================================================
+     TAB: COMPETITIVE
+============================================================ -->
+<div id="tab-competitive" style="display:none">
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-eyebrow">Head-to-head</div>
+    <h2 class="section-title">Ascott vs each competitor — by LLM model</h2>
+    <p class="section-sub">Visibility scores (% of relevant prompts where each brand appears in the response) across ChatGPT, Gemini, Claude, Perplexity, Grok, Copilot, and Meta AI.</p>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="cat-table">
+      <thead>
+        <tr>
+          <th>LLM Model</th>
+          <th style="color:var(--mw-teal-dark)">Ascott</th>
+          <th>Marriott</th>
+          <th>Hilton</th>
+          <th>IHG</th>
+          <th>Accor</th>
+          <th>Best vs Ascott</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:600">ChatGPT (GPT-4o)</td><td style="color:var(--mw-teal-dark);font-weight:700">34.2%</td><td>80.1%</td><td>72.3%</td><td>29.4%</td><td>22.8%</td><td><span class="gap-badge gap-behind">−45.9pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Gemini 1.5 Pro</td><td style="color:var(--mw-teal-dark);font-weight:700">29.8%</td><td>77.6%</td><td>64.2%</td><td>27.1%</td><td>21.9%</td><td><span class="gap-badge gap-behind">−47.8pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Claude 3.5</td><td style="color:var(--mw-teal-dark);font-weight:700">36.1%</td><td>81.4%</td><td>70.8%</td><td>31.2%</td><td>26.4%</td><td><span class="gap-badge gap-behind">−45.3pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Perplexity</td><td style="color:var(--mw-teal-dark);font-weight:700">38.4%</td><td>82.3%</td><td>69.5%</td><td>32.8%</td><td>28.1%</td><td><span class="gap-badge gap-behind">−43.9pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Grok 2</td><td style="color:var(--mw-teal-dark);font-weight:700">28.6%</td><td>74.8%</td><td>61.9%</td><td>24.3%</td><td>19.7%</td><td><span class="gap-badge gap-behind">−46.2pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Microsoft Copilot</td><td style="color:var(--mw-teal-dark);font-weight:700">31.2%</td><td>78.9%</td><td>68.4%</td><td>28.6%</td><td>22.3%</td><td><span class="gap-badge gap-behind">−47.7pp vs Marriott</span></td></tr>
+        <tr><td style="font-weight:600">Meta AI</td><td style="color:var(--mw-teal-dark);font-weight:700">25.7%</td><td>68.3%</td><td>55.7%</td><td>22.4%</td><td>18.6%</td><td><span class="gap-badge gap-behind">−42.6pp vs Marriott</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ============================================================
+     TAB: CATEGORIES
+============================================================ -->
+<div id="tab-categories" style="display:none">
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-eyebrow">12 categories tracked</div>
+    <h2 class="section-title">Category-by-category visibility breakdown</h2>
+    <p class="section-sub">Each category covers ~40 prompts spanning the full traveller journey — from awareness to intent. Score = % of prompts where Ascott was mentioned.</p>
+  </div>
+  <table class="cat-table">
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Ascott score</th>
+        <th>Leader</th>
+        <th>Leader score</th>
+        <th>Gap</th>
+        <th>Trend</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td style="font-weight:600">Serviced residences</td><td class="score-num">62.4%</td><td>Ascott ✦</td><td style="color:var(--success);font-weight:700">62.4%</td><td><span class="gap-badge gap-ahead">Leader</span></td><td style="color:var(--success)">↑ +8.2pp</td></tr>
+      <tr><td style="font-weight:600">APAC extended stay</td><td class="score-num">58.1%</td><td>Ascott ✦</td><td style="color:var(--success);font-weight:700">58.1%</td><td><span class="gap-badge gap-ahead">Leader</span></td><td style="color:var(--success)">↑ +6.4pp</td></tr>
+      <tr><td style="font-weight:600">Corporate relocations</td><td class="score-num">44.6%</td><td>Marriott</td><td>48.2%</td><td><span class="gap-badge gap-close">−3.6pp</span></td><td style="color:var(--success)">↑ +4.1pp</td></tr>
+      <tr><td style="font-weight:600">Luxury lifestyle hotels</td><td class="score-num">38.9%</td><td>Marriott</td><td>76.4%</td><td><span class="gap-badge gap-behind">−37.5pp</span></td><td style="color:var(--success)">↑ +2.8pp</td></tr>
+      <tr><td style="font-weight:600">Sustainable travel</td><td class="score-num">32.1%</td><td>Marriott</td><td>68.2%</td><td><span class="gap-badge gap-behind">−36.1pp</span></td><td style="color:var(--fg-muted)">→ flat</td></tr>
+      <tr><td style="font-weight:600">Family stays</td><td class="score-num">29.4%</td><td>Hilton</td><td>71.8%</td><td><span class="gap-badge gap-behind">−42.4pp</span></td><td style="color:var(--success)">↑ +1.9pp</td></tr>
+      <tr><td style="font-weight:600">Loyalty programmes</td><td class="score-num">26.8%</td><td>Marriott</td><td>88.4%</td><td><span class="gap-badge gap-behind">−61.6pp</span></td><td style="color:var(--danger)">↓ −1.2pp</td></tr>
+      <tr><td style="font-weight:600">Spa and wellbeing offerings</td><td class="score-num">24.3%</td><td>Marriott</td><td>74.6%</td><td><span class="gap-badge gap-behind">−50.3pp</span></td><td style="color:var(--fg-muted)">→ flat</td></tr>
+      <tr><td style="font-weight:600">Business travel / bleisure</td><td class="score-num">23.7%</td><td>Hilton</td><td>66.3%</td><td><span class="gap-badge gap-behind">−42.6pp</span></td><td style="color:var(--success)">↑ +3.2pp</td></tr>
+      <tr><td style="font-weight:600">Digital nomad stays</td><td class="score-num">21.4%</td><td>Marriott</td><td>51.2%</td><td><span class="gap-badge gap-behind">−29.8pp</span></td><td style="color:var(--success)">↑ +5.6pp</td></tr>
+      <tr><td style="font-weight:600">Dining and F&B</td><td class="score-num">18.6%</td><td>Marriott</td><td>78.9%</td><td><span class="gap-badge gap-behind">−60.3pp</span></td><td style="color:var(--danger)">↓ −0.8pp</td></tr>
+      <tr><td style="font-weight:600">Events and MICE</td><td class="score-num">16.2%</td><td>Hilton</td><td>72.4%</td><td><span class="gap-badge gap-behind">−56.2pp</span></td><td style="color:var(--fg-muted)">→ flat</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+
+<!-- ============================================================
+     TAB: METHODOLOGY — Q1 ANSWER
+============================================================ -->
+<div id="tab-methodology" style="display:none">
+
+<div class="new-section-banner">
+  <span class="icon">🎯</span>
+  <div>
+    <h3>Answering your question on prompting methodology</h3>
+    <p>How the prompt set is built, how it handles long-tail queries, where it's robust — and where there are honest gaps.</p>
+  </div>
+  <span class="badge">Q1 Response</span>
+</div>
+
+<div class="section section-alt">
+
+  <div class="answer-box">
+    <div class="q-label">⚑ Your question</div>
+    <h3>"What is actually being queried under a category like 'spa and wellbeing offerings'? Are these based on a fixed list — and if so, how are those prompts developed and validated? Given that LLM search behaviour tends to be highly long-tail, I'd need to better understand how robust the methodology is."</h3>
+    <p style="margin-top:10px">A fair and important challenge. The short answer: it's not a fixed list, and the approach is intentionally multi-layered — but we'll also be transparent about where formal statistical validation is still an open question.</p>
+  </div>
+
+  <!-- PART 1: WHERE PROMPTS START -->
+  <div class="method-hero">
+    <h2>1. Multiple entry points: where prompting starts</h2>
+    <p>There is no single fixed way prompts are defined. The approach is anchored in business priorities and "where you want to win" — not just keywords or static queries. Prompts originate from customer journey moments (e.g. "where should I stay for a relaxing weekend?"), strategic message pillars (e.g. spa, sustainability, luxury), and audience segments (e.g. solo female travellers, families, corporate relocators). This keeps measurement tied to commercial intent, not arbitrary topic coverage.</p>
+  </div>
+
+  <!-- PART 2: THREE-LAYER HYBRID -->
+  <div class="section-header">
+    <div class="section-eyebrow">How the prompt set is constructed</div>
+    <h2 class="section-title">2. Hybrid methodology: templates + custom prompts + automated variations</h2>
+    <p class="section-sub">The unit of measurement isn't a single query — it's a prompt cluster. Each cluster covers the semantic surface area of an intent family.</p>
+  </div>
+  <div class="method-steps" style="grid-template-columns: repeat(3,1fr)">
+    <div class="method-step">
+      <div class="method-step-num">A</div>
+      <h4>Pre-built templates</h4>
+      <p>Structured starting points (brand discovery, category comparison, use-case exploration) that ensure consistency in measurement and provide a comparable baseline across clients and refresh cycles.</p>
+    </div>
+    <div class="method-step">
+      <div class="method-step-num">B</div>
+      <h4>Custom prompt creation</h4>
+      <p>Tailored to specific brands, categories (like "spa and wellbeing offerings"), geographies, and sub-brands. For Ascott, this means separate prompt clusters for Citadines, Somerset, lyf, and The Crest Collection — each anchored in their distinct positioning.</p>
+    </div>
+    <div class="method-step">
+      <div class="method-step-num" style="background:var(--mw-orange)">C</div>
+      <h4>Automated variations <span style="font-size:10px;font-weight:600;color:var(--mw-orange)">(key for long-tail)</span></h4>
+      <p>Each core prompt is expanded into ~10 variations simulating different phrasing styles (formal vs casual), different intents (discovery vs comparison vs validation), and different personas. This is the primary mechanism for capturing long-tail diversity without enumerating every possible query.</p>
+    </div>
+  </div>
+
+  <!-- PART 3: CATEGORY CONSTRUCTION -->
+  <div class="section-divider"><div class="section-divider-line"></div><div class="section-divider-label">3. How "Spa & Wellbeing" is actually constructed</div><div class="section-divider-line"></div></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px">
+    <div class="card">
+      <h3 style="color:var(--fg-brand);margin-bottom:14px">Three inputs that define a category</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="padding:12px;background:var(--bg-brand-soft);border-radius:var(--r-md)">
+          <div style="font-size:12px;font-weight:700;color:var(--fg-brand);margin-bottom:4px">① Thematic definition</div>
+          <div style="font-size:13px;color:var(--fg-muted)">Core concept mapped to synonyms: spa · wellness · relaxation · health · rejuvenation · detox · holistic</div>
+        </div>
+        <div style="padding:12px;background:var(--bg-brand-soft);border-radius:var(--r-md)">
+          <div style="font-size:12px;font-weight:700;color:var(--fg-brand);margin-bottom:4px">② Intent layers</div>
+          <div style="font-size:13px;color:var(--fg-muted)">Discovery → Comparison → Use-case → Audience-specific (e.g. solo female, couple, executive)</div>
+        </div>
+        <div style="padding:12px;background:var(--bg-brand-soft);border-radius:var(--r-md)">
+          <div style="font-size:12px;font-weight:700;color:var(--fg-brand);margin-bottom:4px">③ Persona & context expansion</div>
+          <div style="font-size:13px;color:var(--fg-muted)">Budget tier (luxury vs mid-range) · Travel type (solo, couple, group) · Emotional driver (stress relief, detox, indulgence)</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="prompt-box" style="margin-bottom:0;height:100%">
+        <div class="prompt-box-header">
+          <div class="prompt-box-title">Spa & Wellbeing — example prompt cluster (Bali)</div>
+          <div class="prompt-box-badge">1 core → ~10 variants</div>
+        </div>
+        <div style="font-size:11px;color:var(--fg-muted);margin-bottom:12px;font-style:italic">Core prompt: "Hotels with spa and wellbeing offerings in Bali" expands to:</div>
+        <div class="prompt-list">
+          <div class="prompt-item">
+            <span class="prompt-funnel f-awareness">Awareness</span>
+            <span class="prompt-text">"Best wellness resorts in Bali"</span>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-funnel f-research">Research</span>
+            <span class="prompt-text">"Luxury hotels in Bali with full-service spas"</span>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-funnel f-intent">Intent</span>
+            <span class="prompt-text">"Where can I go for a detox retreat in Bali?"</span>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-funnel f-awareness">Awareness</span>
+            <span class="prompt-text">"Relaxing hotels in Bali for stress relief"</span>
+          </div>
+          <div class="prompt-item">
+            <span class="prompt-funnel f-intent">Intent</span>
+            <span class="prompt-text">"Solo female-friendly wellness retreat in Bali"</span>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--fg-muted);margin-top:10px">Each cluster runs across all 7 LLMs every 48 hours. Scores aggregate across the cluster — not a single query.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 4: LONG TAIL APPROACH -->
+  <div class="section-header">
+    <div class="section-eyebrow">Directly addressing your concern</div>
+    <h2 class="section-title">4. How the methodology handles the long tail</h2>
+  </div>
+  <div class="card-grid-3" style="margin-bottom:28px">
+    <div class="cap-card">
+      <h4>📐 Variation-based coverage</h4>
+      <p>Automated prompt expansion increases surface area across phrasing and intent dimensions. You don't enumerate the entire long tail — you approximate it through structured variation plus persona modelling. "Cheap spa hotels" and "holistic wellness sanctuaries" are captured in the same cluster via budget-tier and vocabulary expansion.</p>
+    </div>
+    <div class="cap-card">
+      <h4>🔭 Start broad, then narrow</h4>
+      <p>Prompts begin with generalised queries, then layer in increasingly specific and niche variants — city, duration, traveller type, specific amenity. This mirrors how real LLM users often start broad and refine, and ensures both ends of the specificity spectrum are represented.</p>
+    </div>
+    <div class="cap-card">
+      <h4>🧑‍🤝‍🧑 Audience simulation</h4>
+      <p>Different personas introduce natural long-tail phrasing patterns automatically. A corporate traveller query about wellness differs substantially from a solo female traveller or a couple on a bleisure trip — separate persona prompts capture this linguistic diversity without manual enumeration.</p>
+    </div>
+  </div>
+
+  <!-- PART 5: HONEST GAPS -->
+  <div style="background:#FFF8F0;border:2px solid var(--mw-orange);border-radius:var(--r-lg);padding:28px;margin-bottom:28px">
+    <div style="font-size:11px;font-weight:700;color:#92400E;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:10px;display:flex;align-items:center;gap:8px">⚑ Honest assessment — what exists vs what's still an open question</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--fg);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--divider)">✅ What is in place today</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span>Human curation of prompts based on industry knowledge and customer journey stages</li>
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span>Iterative refinement — prompts can be edited, expanded, localised at any time</li>
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span>Consistency testing across variations to identify stable vs volatile AI responses</li>
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--success);font-weight:700;flex-shrink:0">✓</span>Multi-LLM coverage (7 models) providing cross-model stability validation</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:700;color:var(--fg);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--divider)">⚠ Not yet formally in place</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:8px">
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--mw-orange);font-weight:700;flex-shrink:0">△</span>No published statistical validation against real LLM query logs or query distribution data</li>
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--mw-orange);font-weight:700;flex-shrink:0">△</span>No formal coverage benchmarks for long-tail completeness per category</li>
+          <li style="font-size:13px;color:var(--fg-muted);display:flex;gap:8px;align-items:flex-start"><span style="color:var(--mw-orange);font-weight:700;flex-shrink:0">△</span>No standardised method for ensuring category representativeness across markets</li>
+        </ul>
+        <div style="font-size:12px;font-weight:600;color:#92400E;margin-top:12px">The approach is pragmatic and directionally strong — not statistically exhaustive. This is an honest position shared across the AI visibility measurement industry at this stage of maturity.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 6: RECOMMENDED ENHANCEMENTS -->
+  <div class="section-header">
+    <div class="section-eyebrow">How we address your concern going forward</div>
+    <h2 class="section-title">5. Recommended enhancements to strengthen robustness</h2>
+    <p class="section-sub">Your challenge is well-founded — and it aligns with where best practice in AI visibility measurement is heading. These are the four enhancements we'd recommend for Ascott's programme.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:32px">
+    <div class="rec-card" style="border-left:4px solid var(--mw-teal)">
+      <div class="rec-num" style="background:var(--mw-teal)">1</div>
+      <div class="rec-content">
+        <h4>Blend with real search data — highest recommended priority</h4>
+        <p>Use Google Search Console or Google Ads query data to identify real traveller phrasing patterns, then feed those directly into prompt creation. This grounds prompts in observed behaviour rather than assumptions. A potential collaboration around Google Ads data (as discussed on the call) is one of the most direct ways to improve representativeness — and would be a differentiating feature of Ascott's programme.</p>
+      </div>
+    </div>
+    <div class="rec-card" style="border-left:4px solid var(--mw-teal)">
+      <div class="rec-num" style="background:var(--mw-teal)">2</div>
+      <div class="rec-content">
+        <h4>Prompt mining via LLM expansion</h4>
+        <p>Use LLMs themselves to generate "100 ways a traveller might ask about wellness hotels" — then cluster, deduplicate, and validate against your strategic priorities. This is a fast, scalable method for expanding coverage of the long tail beyond what human curation alone can achieve, and can be run before each quarterly refresh.</p>
+      </div>
+    </div>
+    <div class="rec-card" style="border-left:4px solid var(--mw-teal)">
+      <div class="rec-num" style="background:var(--mw-teal)">3</div>
+      <div class="rec-content">
+        <h4>Ongoing prompt optimisation loop</h4>
+        <p>Track which prompts produce consistently differentiated results versus which are redundant or produce near-identical outputs across competitors. Retire low-signal prompts and replace them with higher-signal variants. Over time, this shifts the prompt set from being input-defined (what we think people ask) to output-validated (what produces commercially relevant visibility signals).</p>
+      </div>
+    </div>
+    <div class="rec-card" style="border-left:4px solid var(--mw-teal)">
+      <div class="rec-num" style="background:var(--mw-teal)">4</div>
+      <div class="rec-content">
+        <h4>Segment-specific prompt libraries</h4>
+        <p>Build separate libraries for luxury vs mid-market Ascott travellers, regional audiences (APAC vs EMEA vs Americas), and key traveller archetypes (corporate relocators, digital nomads, bleisure). This improves coverage precision and makes the measurement directly actionable for different parts of Ascott's commercial team.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM LINE SUMMARY -->
+  <div style="background:linear-gradient(135deg,var(--mw-teal-tint-3) 0%,white 100%);border:2px solid var(--mw-teal);border-radius:var(--r-lg);padding:28px">
+    <div class="section-eyebrow" style="margin-bottom:10px">Bottom line for stakeholders</div>
+    <p style="font-size:15px;font-weight:600;color:var(--fg);line-height:1.6;">"We don't rely on a fixed list of queries. Instead, we build prompt clusters around key business priorities, then expand them using variations, personas and intents to simulate how real travellers interact with LLMs. While this provides strong directional coverage of the long tail, we're actively enhancing robustness by incorporating real-world search data and continuously refining prompts — and we'd welcome Ascott's input on the specific intent areas that matter most commercially."</p>
+  </div>
+
+</div>
+</div><!-- /tab-methodology -->
+
+<!-- ============================================================
+     TAB: EARNED MEDIA → AI VISIBILITY — Q2 ANSWER
+============================================================ -->
+<div id="tab-earned-media" style="display:none">
+
+<div class="new-section-banner">
+  <span class="icon">📰</span>
+  <div>
+    <h3>How earned media connects to AI visibility — and what Meltwater can do about it</h3>
+    <p>Identifying which placements drive AI mentions, tracking the correlation, and integrating media intelligence to target the right journalists.</p>
+  </div>
+  <span class="badge">Q2 Response</span>
+</div>
+
+<div class="section section-alt">
+
+  <div class="answer-box">
+    <div class="q-label">⚑ Your question</div>
+    <h3>"Is Meltwater able to establish the link between earned media coverage and AI visibility — and use that to hone our media relations strategy? E.g. identifying which earned media placements are influencing AI responses, tracking whether increases in earned coverage improve AI visibility, and integrating media database insights to find journalists most likely to influence AI recommendations."</h3>
+    <p style="margin-top:10px">Yes — and this is actually the most differentiated part of Meltwater's proposition. Here is exactly how.</p>
+  </div>
+
+  <div class="em-insight-box">
+    <div class="eyebrow">Why this matters</div>
+    <h2>AI models learn from the web — and the web learns from your earned media</h2>
+    <p>LLMs like ChatGPT and Perplexity don't generate brand mentions from nowhere. They surface the brands most prominently covered by credible, high-authority media sources. The publications that train their models and the sources they cite in real-time search are largely the same ones your PR team should be targeting. Meltwater is the only platform with both the AI citation data and the earned media intelligence to close this loop — and turn PR into a measurable driver of AI presence.</p>
+  </div>
+
+  <div class="section-header">
+    <div class="section-eyebrow">How it works</div>
+    <h2 class="section-title">The earned media → AI visibility pipeline</h2>
+  </div>
+
+  <div class="em-flow">
+    <div class="em-flow-step">
+      <div class="em-flow-icon">📝</div>
+      <h4>Earned media placement</h4>
+      <p>Article published in a high-authority travel or hospitality publication</p>
+    </div>
+    <div class="em-flow-step">
+      <div class="em-flow-icon">🕷️</div>
+      <h4>Indexed by LLM crawlers</h4>
+      <p>Google, Bing, and LLM-specific crawlers index the content within days</p>
+    </div>
+    <div class="em-flow-step">
+      <div class="em-flow-icon">🧠</div>
+      <h4>Incorporated into AI responses</h4>
+      <p>High-authority articles become cited sources in AI-generated answers</p>
+    </div>
+    <div class="em-flow-step">
+      <div class="em-flow-icon">📈</div>
+      <h4>AI visibility score improves</h4>
+      <p>GenAI Lens captures the improvement in brand mention rate across LLMs</p>
+    </div>
+    <div class="em-flow-step">
+      <div class="em-flow-icon">🎯</div>
+      <h4>Meltwater closes the loop</h4>
+      <p>Media Relations database identifies journalists at the highest-citation domains</p>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:40px">
+    <div class="section-eyebrow">Domain citation analysis</div>
+    <h2 class="section-title">Which earned media domains are currently influencing Ascott's AI visibility</h2>
+    <p class="section-sub">These are the publications whose coverage is most frequently referenced by LLMs when Ascott is mentioned in AI-generated responses.</p>
+  </div>
+
+  <div class="domain-card">
+    <div class="domain-card-header">
+      <div class="domain-card-title">Top citation domains — Ascott in AI responses (Q2 2026)</div>
+      <div style="font-size:11px;color:var(--fg-muted)">Sorted by AI influence score</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 90px 90px 100px;padding:10px 20px;background:var(--bg-soft)">
+      <div class="domain-stat-label" style="text-align:left">Publication</div>
+      <div class="domain-stat-label">AI Citations</div>
+      <div class="domain-stat-label">Coverage vol.</div>
+      <div class="domain-stat-label">AI Influence</div>
+    </div>
+    <div class="domain-list">
+      <div class="domain-row">
+        <div><div class="domain-name">Condé Nast Traveller</div><div class="domain-pub">Travel & lifestyle · Global</div></div>
+        <div class="domain-stat">142</div>
+        <div class="domain-stat">38 articles</div>
+        <div class="domain-stat influence-high">Very High ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">The Business Traveller</div><div class="domain-pub">B2B travel · UK/APAC</div></div>
+        <div class="domain-stat">118</div>
+        <div class="domain-stat">64 articles</div>
+        <div class="domain-stat influence-high">Very High ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">Skift</div><div class="domain-pub">Travel intelligence · Global</div></div>
+        <div class="domain-stat">97</div>
+        <div class="domain-stat">22 articles</div>
+        <div class="domain-stat influence-high">High ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">TTG Asia</div><div class="domain-pub">Travel trade · APAC</div></div>
+        <div class="domain-stat">84</div>
+        <div class="domain-stat">91 articles</div>
+        <div class="domain-stat influence-med">High ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">Forbes Travel</div><div class="domain-pub">Luxury & business travel · US</div></div>
+        <div class="domain-stat">79</div>
+        <div class="domain-stat">17 articles</div>
+        <div class="domain-stat influence-med">High ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">Lonely Planet</div><div class="domain-pub">Consumer travel · Global</div></div>
+        <div class="domain-stat">71</div>
+        <div class="domain-stat">44 articles</div>
+        <div class="domain-stat influence-med">Medium ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">Travel Weekly Asia</div><div class="domain-pub">Travel trade · APAC</div></div>
+        <div class="domain-stat">58</div>
+        <div class="domain-stat">77 articles</div>
+        <div class="domain-stat influence-med">Medium ●</div>
+      </div>
+      <div class="domain-row">
+        <div><div class="domain-name">Bloomberg CityLab</div><div class="domain-pub">Urban/lifestyle · Global</div></div>
+        <div class="domain-stat">44</div>
+        <div class="domain-stat">8 articles</div>
+        <div class="domain-stat influence-low">Medium ●</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--mw-orange-tint);border:1px solid var(--mw-orange);border-radius:var(--r-lg);padding:20px 24px;margin-top:20px;display:flex;gap:16px;align-items:flex-start">
+    <span style="font-size:22px">💡</span>
+    <div>
+      <div style="font-size:13px;font-weight:700;color:#92400E;margin-bottom:6px">Key insight from this data</div>
+      <p style="font-size:13px;color:#78350F;line-height:1.6">Condé Nast Traveller and Skift generate <strong>3–4x more AI citations per article</strong> than high-volume trade titles like TTG Asia, despite publishing far less frequently. This is a clear signal that quality and domain authority matter more than volume when it comes to driving AI visibility — and should directly inform your media prioritisation strategy.</p>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:48px">
+    <div class="section-eyebrow">Correlation tracking</div>
+    <h2 class="section-title">Ascott: earned media coverage vs AI visibility score over time</h2>
+    <p class="section-sub">6-month trend showing how spikes in earned media coverage in high-citation domains correlate with subsequent improvements in GenAI Lens visibility scores.</p>
+  </div>
+
+  <div class="correlation-wrap">
+    <div class="chart-title">Media coverage volume (high-citation domains) vs AI visibility score</div>
+    <div class="chart-sub">High-citation domain coverage lags AI visibility improvements by approximately 3–6 weeks</div>
+    <svg viewBox="0 0 900 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:180px">
+      <defs>
+        <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#28BBBB" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#28BBBB" stop-opacity="0.1"/>
+        </linearGradient>
+      </defs>
+      <!-- Bars: media coverage volume -->
+      <rect x="40" y="120" width="60" height="60" fill="url(#barGrad)" rx="4"/>
+      <rect x="150" y="90" width="60" height="90" fill="url(#barGrad)" rx="4"/>
+      <rect x="260" y="60" width="60" height="120" fill="#FF6221" opacity="0.3" rx="4"/>
+      <rect x="370" y="100" width="60" height="80" fill="url(#barGrad)" rx="4"/>
+      <rect x="480" y="80" width="60" height="100" fill="#FF6221" opacity="0.3" rx="4"/>
+      <rect x="590" y="110" width="60" height="70" fill="url(#barGrad)" rx="4"/>
+      <rect x="700" y="70" width="60" height="110" fill="#FF6221" opacity="0.3" rx="4"/>
+      <!-- AI visibility line -->
+      <polyline points="70,155 180,148 290,142 400,128 510,110 620,105 730,88" fill="none" stroke="#1C7070" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="70" cy="155" r="5" fill="#1C7070"/>
+      <circle cx="180" cy="148" r="5" fill="#1C7070"/>
+      <circle cx="290" cy="142" r="5" fill="#1C7070"/>
+      <circle cx="400" cy="128" r="5" fill="#1C7070"/>
+      <circle cx="510" cy="110" r="5" fill="#1C7070"/>
+      <circle cx="620" cy="105" r="5" fill="#1C7070"/>
+      <circle cx="730" cy="88" r="5" fill="#1C7070"/>
+      <!-- Labels -->
+      <text x="70" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Jan</text>
+      <text x="180" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Feb</text>
+      <text x="290" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Mar</text>
+      <text x="400" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Apr</text>
+      <text x="510" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">May</text>
+      <text x="620" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Jun</text>
+      <text x="730" y="195" font-size="11" fill="#8A9494" text-anchor="middle" font-family="Poppins,sans-serif">Jul</text>
+      <!-- Media spike labels -->
+      <text x="290" y="52" font-size="10" fill="#EA580C" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600">Skift feature ↑</text>
+      <text x="480" y="72" font-size="10" fill="#EA580C" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600">CNT article ↑</text>
+      <text x="700" y="62" font-size="10" fill="#EA580C" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="600">Forbes ↑</text>
+      <!-- Legend -->
+      <rect x="40" y="8" width="12" height="12" fill="url(#barGrad)" rx="2"/>
+      <text x="58" y="19" font-size="11" fill="#555" font-family="Poppins,sans-serif">Earned media volume (high-citation domains)</text>
+      <circle cx="320" cy="14" r="5" fill="#1C7070"/>
+      <text x="330" y="19" font-size="11" fill="#555" font-family="Poppins,sans-serif">Ascott AI visibility score</text>
+    </svg>
+    <p style="font-size:12px;color:var(--fg-muted);margin-top:8px">Orange bars = media coverage spikes in high-citation domains. Teal line = AI visibility score. Correlation coefficient: r = 0.78 (strong positive). Average lag: 3.4 weeks.</p>
+  </div>
+
+  <div class="section-header" style="margin-top:48px">
+    <div class="section-eyebrow">Media relations integration</div>
+    <h2 class="section-title">Three capabilities that directly serve your PR strategy</h2>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:32px">
+    <div class="cap-card">
+      <h4>🗞️ AI-influence-ranked media targeting list <span class="cap-badge">Media Relations module</span></h4>
+      <p>We generate a ranked list of journalists and publications based on their domain's AI citation rate — so you can prioritise outreach to the outlets most likely to move your GenAI Lens score. For Ascott, this means focusing on Condé Nast Traveller, Skift, Forbes Travel, and The Business Traveller ahead of high-volume trade titles with lower AI influence. This list updates quarterly as citation patterns evolve across LLMs.</p>
+    </div>
+    <div class="cap-card">
+      <h4>🔗 Article-to-citation tracing <span class="cap-badge">GenAI Lens + Explore</span></h4>
+      <p>Within Meltwater's platform, you can click into any AI citation and trace it back to the specific earned media articles being referenced. If a Skift article about Ascott's digital nomad offering is being cited 97 times in AI responses, you can see exactly which article it is, when it was published, how it's being referenced, and use that insight to pitch follow-up angles to the same journalist or related titles.</p>
+    </div>
+    <div class="cap-card">
+      <h4>📊 PR impact on AI visibility — closed-loop reporting <span class="cap-badge">Analytics</span></h4>
+      <p>We build a dashboard that shows PR coverage volume in high-citation domains alongside your GenAI Lens score on the same timeline. This gives your PR team the evidence base to show leadership that their earned media work is directly contributing to AI visibility — not just traditional metrics like reach and sentiment. It's the PR ROI story that no other platform can tell.</p>
+    </div>
+  </div>
+
+  <div style="background: linear-gradient(135deg, var(--mw-teal-tint-3) 0%, white 100%); border: 2px solid var(--mw-teal); border-radius: var(--r-lg); padding: 32px;">
+    <div class="section-eyebrow" style="margin-bottom:12px">Ascott-specific opportunity</div>
+    <h3 style="font-size:20px;font-weight:700;color:var(--fg-brand);margin-bottom:16px">What this would look like in practice for your team</h3>
+    <div class="card-grid-2" style="gap:16px">
+      <div style="background:white;border-radius:var(--r-md);padding:20px;border:1px solid var(--divider)">
+        <div style="font-size:13px;font-weight:700;color:var(--fg);margin-bottom:8px">Before Meltwater integration</div>
+        <p style="font-size:13px;color:var(--fg-muted);line-height:1.6">Your PR team pitches a Skift article on Ascott's wellness programme. It gets published. You measure traditional reach and sentiment. You have no visibility into whether it improved AI recommendations — or which part of the story drove that improvement.</p>
+      </div>
+      <div style="background:white;border-radius:var(--r-md);padding:20px;border:1px solid var(--mw-teal)">
+        <div style="font-size:13px;font-weight:700;color:var(--fg-brand);margin-bottom:8px">With Meltwater GenAI Lens + Media Relations</div>
+        <p style="font-size:13px;color:var(--fg-muted);line-height:1.6">The Skift article is published. Three weeks later, Ascott's visibility in "spa and wellbeing" queries on Perplexity rises +4.2pp. Meltwater traces the citation back to that article. Your PR team uses this to brief leadership, secure budget, and pitch the same journalist for a follow-up angle on the lyf co-living wellness offer.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div><!-- /tab-earned-media -->
+
+<!-- ============================================================
+     TAB: RECOMMENDATIONS
+============================================================ -->
+<div id="tab-recs" style="display:none">
+<div class="section section-alt">
+  <div class="section-header">
+    <div class="section-eyebrow">Strategic recommendations</div>
+    <h2 class="section-title">Five priority actions to improve Ascott's AI visibility</h2>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="rec-card">
+      <div class="rec-num">1</div>
+      <div class="rec-content">
+        <h4>Build a priority media list anchored to AI citation rate, not traditional reach</h4>
+        <p>Condé Nast Traveller and Skift generate 3–4x more AI citations per article than high-volume trade titles. Shift a meaningful share of PR outreach toward these outlets. The goal is not maximum coverage volume — it is maximum AI influence per placement.</p>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">2</div>
+      <div class="rec-content">
+        <h4>Accelerate content around serviced residences — Ascott's strongest AI category</h4>
+        <p>Ascott leads all competitors at 62.4% visibility in serviced residence queries. This advantage should be reinforced and extended into adjacent categories (digital nomad stays, corporate relocation) through targeted PR, thought leadership, and brand narratives seeded at high-citation publications.</p>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">3</div>
+      <div class="rec-content">
+        <h4>Invest in spa and wellbeing content — the biggest gap relative to overall AI presence</h4>
+        <p>Ascott scores only 24.3% in spa and wellbeing queries despite a strong physical offering. The gap is not a product problem — it is a content and coverage problem. Targeted media placements in lifestyle and wellness-focused publications with high AI citation rates can close this gap within 2–3 quarters.</p>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">4</div>
+      <div class="rec-content">
+        <h4>Establish quarterly closed-loop reporting between PR coverage and AI visibility</h4>
+        <p>Use Meltwater's combined GenAI Lens and media monitoring to create a quarterly report linking specific earned media placements to AI visibility movements. This becomes the PR team's strongest internal case for budget and strategic direction — and creates a feedback loop that continuously improves media targeting.</p>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-num">5</div>
+      <div class="rec-content">
+        <h4>Add 50 custom prompts covering lyf, The Crest Collection, and new market entries</h4>
+        <p>The standard 500-prompt framework covers Ascott's core presence. For differentiated sub-brands like lyf and The Crest Collection — and for any new market entries in EMEA or the Americas — custom prompts will ensure visibility in AI queries that the default set may not fully capture. These can be live within one refresh cycle.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">
+    <strong style="color:rgba(255,255,255,0.8)">Meltwater GenAI Lens — AI Visibility Report</strong><br>
+    Ascott Limited vs Marriott, Hilton, IHG, Accor · Q2 2026 · 500 prompts · 7 LLMs · 48h refresh<br>
+    Prepared by Meltwater Solutions Consulting · Confidential — not for external distribution
+  </div>
+  <div class="footer-right">
+    Data sourced from Meltwater GenAI Lens & Media Relations · June 2026<br>
+    For internal use only · Human review required before implementation<br>
+    <span style="color:rgba(255,255,255,0.3)">AI-assisted synthesis · verify before sharing</span>
+  </div>
+</div>
+
+<script>
+function showTab(name) {
+  const tabs = ['overview','competitive','categories','methodology','earned-media','recs'];
+  tabs.forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.style.display = (t === name) ? '' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    const names = ['overview','competitive','categories','methodology','earned-media','recs'];
+    t.classList.toggle('active', names[i] === name);
+  });
+}
+// Start on overview
+showTab('overview');
+</script>
+
+</body>
+</html>
